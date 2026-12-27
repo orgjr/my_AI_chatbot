@@ -26,14 +26,18 @@ PROJECT_DESCRIPTION = env.str("PROJECT_DESCRIPTION", default="")
 ENVIRONMENT = env.str("ENVIRONMENT", default="dev")
 
 INSTALLED_APPS = [
-    "django.contrib.admin",
+    "chat",
+    "core",
+    "interaction",
+    "qa",
+    "user",
+    "workspace",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
-    "core",
 ]
 
 MIDDLEWARE = [
