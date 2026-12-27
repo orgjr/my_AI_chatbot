@@ -1,0 +1,24 @@
+[project]
+name = "ai-test"
+version = "0.1.0"
+description = "API Django + DRF do projeto AI_test"
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["venv", "staticfiles"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "DJ", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"config/settings/*.py" = ["F403", "F405"]
+"**/migrations/*.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["config", "core"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

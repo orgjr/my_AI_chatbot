@@ -1,0 +1,52 @@
+services:
+  web:
+    build:
+      context: .
+      target: dev
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          ignore:
+            - venv/
+            - .git/
+            - .ruff_cache/
+            - .basedpyright/
+            - __pycache__/
+            - "*.pyc"
+            - db.sqlite3
+            - staticfiles/
+        - action: rebuild
+          path: requirements.txt
+        - action: rebuild
+          path: requirements-dev.txt
+        - action: rebuild
+          path: Dockerfile
+        - action: rebuild
+          path: compose.yaml
+
+  prod:
+    profiles:
+      - prod
+    build:
+      context: .
+      target: prod
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.prod
+    restart: unless-stopped

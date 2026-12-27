@@ -1,0 +1,9 @@
+{
+  "include": ["config", "core", "manage.py"],
+  "exclude": ["**/migrations", "venv", "staticfiles", "**/__pycache__"],
+  "venvPath": ".",
+  "venv": "venv",
+  "pythonVersion": "3.13",
+  "typeCheckingMode": "standard",
+  "reportMissingTypeStubs": "none"
+}
